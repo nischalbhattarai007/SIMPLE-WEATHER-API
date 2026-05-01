@@ -27,9 +27,11 @@ public class WeatherService {
         double temperature = ((Number) current.get("temperature")).doubleValue();
         int humidity = ((Number) current.get("humidity")).intValue();
         double windSpeed = ((Number) current.get("wind_speed")).doubleValue();
+        //"weather_descriptions" is a List in Weatherstack
         List<String> descriptions = (List<String>) current.get("weather_descriptions");
         String description = descriptions.get(0);
         logger.info("Description {}", description);
+        //build and return the clean DTO
         return new WeatherDto(cityName, temperature, humidity, windSpeed, description);
     }
 }

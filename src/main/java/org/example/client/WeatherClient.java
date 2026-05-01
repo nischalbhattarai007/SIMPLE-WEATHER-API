@@ -21,7 +21,11 @@ public class WeatherClient {
 
     public Map fetchWeather(String city) {
         String url = "http://api.weatherstack.com/current?access_key=" + apiKey + "&query=" + city;
+        // Wrap the URL into an HTTP GET request object
         HttpRequest<?> request = HttpRequest.GET(url);
+        // Send the request, wait for the response, and parse JSON -> Map
+      /*  .toBlocking() — waits until the response comes back before moving on.
+          .retrieve()   — sends the request and parses the JSON response into a Map.*/
         return httpClient.toBlocking().retrieve(request, Map.class);
     }
 

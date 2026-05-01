@@ -10,6 +10,11 @@ import org.example.model.WeatherDto;
 import org.example.service.WeatherService;
 
 @Controller("/api")
+/*
+    @ExecuteOn(TaskExecutors.BLOCKING) tells Micronaut to run this controller
+   on a separate background thread instead of the main Netty event loop thread
+   */
+
 @ExecuteOn(TaskExecutors.BLOCKING)
 public class WeatherController {
     private final WeatherService weatherService;
