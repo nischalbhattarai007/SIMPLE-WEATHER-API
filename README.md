@@ -10,9 +10,9 @@ A simple REST API that fetches live weather data using **Weatherstack API**.
 src/main/java/org/example/
 ├── Application.java              ← Entry point
 ├── controller/
-│   └── WeatherController.java    ← REST endpoint (front door)
+│   └── WeatherController.java    ← REST endpoint
 ├── service/
-│   └── WeatherService.java       ← Business logic (kitchen)
+│   └── WeatherService.java       ← Business logic 
 ├── client/
 │   └── WeatherClient.java        ← Calls Weatherstack API
 └── model/
